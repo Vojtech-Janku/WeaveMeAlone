@@ -284,20 +284,18 @@ function analyzeTablet(colColors, repeating) {
     const next = turn === 'F' ? fwd(pos) : bwd(pos);
     const lookupPos = turn === 'F' ? pos : fwd(pos);
     const reveal = threading[lookupPos];
-    return {reveal, next};
+    return {lookupPos, reveal, next};
   } 
 
   function tryTurn(label, idx, pos) {
-    const newPos    = label === 'F' ? fwd(pos) : bwd(pos);
-    const lookupPos = label === 'F' ? pos      : fwd(pos);
-    const prevCol = threading[lookupPos];
-    if (prevCol == 0) {
+    const {lookupPos, reveal, next} = step(pos, label);
+    if (reveal == 0) {
       threading[lookupPos] = colColors[idx];
     }
     if (threading[lookupPos] == colColors[idx]) {
       turns.push(label);
-      if (solveThreading(idx + 1, newPos)) return true;
-      threading[lookupPos] = prevCol;
+      if (solveThreading(idx + 1, next)) return true;
+      threading[lookupPos] = reveal;
       turns.pop();
     }
     return false;
