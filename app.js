@@ -280,6 +280,13 @@ function analyzeTablet(colColors, repeating) {
   const fwd = p => (p + 1) % 4;
   const bwd = p => (p + 3) % 4;
 
+  function step(pos, turn) {
+    const next = turn === 'F' ? fwd(pos) : bwd(pos);
+    const lookupPos = turn === 'F' ? pos : fwd(pos);
+    const reveal = threading[lookupPos];
+    return {reveal, next};
+  } 
+
   function tryTurn(label, idx, pos) {
     const newPos    = label === 'F' ? fwd(pos) : bwd(pos);
     const lookupPos = label === 'F' ? pos      : fwd(pos);
